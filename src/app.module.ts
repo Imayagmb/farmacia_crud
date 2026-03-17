@@ -7,6 +7,7 @@ import { UsuarioModule } from './usuario/usuario.module';
 import { ProdService } from './data/services/prod.service';
 import { DevService } from './data/services/dev.service';
 import { AppController } from './app.controller';
+import { AppService } from './app.service';
 
 @Module({
   imports: [
@@ -25,6 +26,6 @@ import { AppController } from './app.controller';
     UsuarioModule,
   ],
   controllers: [AppController],
-  providers: [],
+  providers: [AppService],
 })
 export class AppModule {}
