@@ -1,11 +1,13 @@
 import { Transform } from 'class-transformer';
 import { IsNotEmpty, Length } from 'class-validator';
-import { Produto } from 'src/produto/entities/produto.entity';
+import { Produto } from '../../produto/entities/produto.entity';
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { ApiProperty } from '@nestjs/swagger';
 
 @Entity('tb_categorias')
 export class Categoria {
   @PrimaryGeneratedColumn()
+  @ApiProperty()
   id: number;
 
   @Column({ length: 60, nullable: false })
@@ -14,12 +16,15 @@ export class Categoria {
   })
   @IsNotEmpty({ message: 'Nome da categoria é obrigatório' })
   @Transform((param) => param.value.trim())
+  @ApiProperty()
   nome: string;
 
   @Column({ length: 255, nullable: false })
   @IsNotEmpty({ message: 'Descrição é obrigatória' })
+  @ApiProperty()
   descricao: string;
 
- @OneToMany(() => Produto, (produto) => produto.categoria)
+@ApiProperty({ type: () => Produto, isArray: true })
+  @OneToMany(() => Produto, (produto) => produto.categoria)
   produtos: Produto[];
 }
