@@ -1,6 +1,7 @@
 import { Transform } from 'class-transformer';
 import { IsNotEmpty, Length } from 'class-validator';
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Produto } from 'src/produto/entities/produto.entity';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity('tb_categorias')
 export class Categoria {
@@ -18,4 +19,7 @@ export class Categoria {
   @Column({ length: 255, nullable: false })
   @IsNotEmpty({ message: 'Descrição é obrigatória' })
   descricao: string;
+
+ @OneToMany(() => Produto, (produto) => produto.categoria)
+  produtos: Produto[];
 }
